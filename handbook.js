@@ -5,9 +5,9 @@ const f=v=>'\u20B9'+Number(v).toLocaleString('en-IN');
 function prices(p,m){const sale=m>p,v={price:f(p),old:sale?f(m):'',off:sale?Math.round((1-p/m)*100)+'% off':''};
   document.querySelectorAll('[data-h]').forEach(n=>{n.textContent=v[n.dataset.h]||''})}
 prices(H.price,H.regularPrice);
+// Wakes the server early and shows the price set in Crack Your Interview > Admin > Hot Notes, which is what buyers pay.
+fetch(API+'/api/shop/item/'+H.productId).then(r=>{if(r.status===404&&$('hform')){$('hpay').disabled=true;$('herr').textContent='This PDF is not on sale right now. If you already paid, use "Already paid?" below.'}return r.ok?r.json():null}).then(j=>{if(j)prices(j.price,j.mrp)}).catch(()=>{});
 if(!$('hform'))return;
-// Wakes the server early and shows the price it will really charge.
-fetch(API+'/api/shop/item/'+H.productId).then(r=>r.ok?r.json():null).then(j=>{if(j)prices(j.price,j.mrp)}).catch(()=>{});
 async function post(path,body){let r;
   try{r=await fetch(API+'/api/shop/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}
   catch(e){throw new Error('Could not reach the payment server. Wait a few seconds and try again.')}

@@ -9,9 +9,9 @@ window.SHOP = {
   reviews: [],                // REAL reviews only, e.g. { name: "Name", role: "SDE-2", company: "Company", text: "What they actually said" }
   currency: "INR",
   // PDF handbook sold on this site (handbook.html). The API below creates the Razorpay order, checks the payment and serves the file.
-  // The amount charged is set in the crack-your-interview repo (api/Data/Seeder.cs); keep the price here the same.
+  // The amount charged is set in Crack Your Interview > Admin > Hot Notes, and the page picks it up by itself. The price here only shows while that loads.
   handbook: {
-    price: 149,               // INR. Must match the platform price
+    price: 149,               // INR, shown until the real price loads
     regularPrice: 199,        // crossed-out price. Only keep this if you really charge it outside the offer
     productId: "dotnet-angular-handbook",
     api: "https://crackyourinterview-api.azurewebsites.net"
