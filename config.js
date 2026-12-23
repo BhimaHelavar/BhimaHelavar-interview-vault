@@ -8,6 +8,12 @@ window.SHOP = {
   offerEndsAt: "2026-11-20T23:59:59+05:30", // launch offer deadline (fixed). After it, the page shows the regular price and hides the Pay button until you update Razorpay to the regular amount. Set "" for no countdown
   reviews: [],                // REAL reviews only, e.g. { name: "Name", role: "SDE-2", company: "Company", text: "What they actually said" }
   currency: "INR",
+  // Standalone PDF handbook, sold and delivered by the Crack Your Interview platform (checkout price is set there, in api/Data/Seeder.cs)
+  handbook: {
+    price: 149,               // INR. Must match the platform price
+    regularPrice: 199,        // crossed-out price. Only keep this if you really charge it outside the offer
+    buyUrl: "https://crackyourinterview-api.azurewebsites.net/dashboard"
+  },
   // Razorpay (no server needed). Use ONE of these:
   razorpayButtonId: "",       // e.g. "pl_Abc123XYZ" from Razorpay Dashboard > Payment Button
   api: "https://interview-vault-api.bhima-shankar-cse92.workers.dev",                    // Cloudflare Worker URL, e.g. https://interview-vault-api.YOURNAME.workers.dev
