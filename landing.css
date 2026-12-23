@@ -190,3 +190,7 @@ header.t a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;hei
 .wkl{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .wkl li{padding:5px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--card);font-size:13px}
 @media(prefers-reduced-motion:reduce){.wkb{animation:none}}
+
+/* handbook band (home) and handbook page */
+.hbb{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:var(--bg2);border:1.5px solid var(--ac);border-radius:18px;padding:26px;margin:20px 0 0}.hbb>div{flex:1 1 320px}.hbb img{height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(10,20,45,.35);transform:rotate(-2deg)}.hbb h2{margin:8px 0 6px}.hbp b{font-size:30px;margin:0 6px}.hbp s{color:var(--mut)}
+.hbp .save{background:#16a34a;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
